@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+:root {
+  /* cool porcelain paper, graphite ink; amber is reserved for thinking */
+  --paper: #f1f3f3;
+  --paper-raised: #fbfcfc;
+  --ink: #212829;
+  --ink-soft: #5d6b6e;
+  --ink-faint: #8b989b;
+  --line: #d9dfdf;
+  --amber: #96600f;
+  --amber-rule: #d99a2b;
+  --amber-wash: #f6ead3;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+/* ---- header ---- */
+
+.app-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.meta-label {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---- entries ---- */
+
+.entry-user {
+  display: flex;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+.entry-user .marker {
+  font-family: var(--font-plex-mono), monospace;
+  color: var(--ink-faint);
+  user-select: none;
+}
+
+.entry-answer {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ---- thinking trace (the signature element) ---- */
+
+.trace {
+  border-left: 2px solid var(--amber-rule);
+  padding-left: 0.9rem;
+}
+
+.trace.live {
+  animation: trace-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes trace-pulse {
+  0%,
+  100% {
+    border-left-color: var(--amber-rule);
+  }
+  50% {
+    border-left-color: var(--amber-wash);
+  }
+}
+
+.trace-toggle {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.trace-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trace-body {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+  margin-top: 0.4rem;
+}
+
+.trace-body code,
+.trace-body pre code {
+  font-size: 1em;
+}
+
+/* ---- streaming cursor ---- */
+
+.cursor::after {
+  content: "▍";
+  color: var(--ink-faint);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- composer ---- */
+
+.composer {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.composer:focus-within {
+  border-color: var(--ink-faint);
+}
+
+.composer textarea {
+  background: transparent;
+  resize: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.composer textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.send-btn {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-raised);
+  background: var(--ink);
+  border-radius: 6px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.send-btn:disabled {
+  background: var(--ink-faint);
+  cursor: default;
+}
+
+.send-btn.stop {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+/* ---- think switch ---- */
+
+.think-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.think-switch .track {
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--line);
+  position: relative;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.think-switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper-raised);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s ease;
+}
+
+.think-switch[aria-checked="true"] .track {
+  background: var(--amber-rule);
+}
+
+.think-switch[aria-checked="true"] .knob {
+  transform: translateX(14px);
+}
+
+.think-switch .switch-label {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.think-switch[aria-checked="true"] .switch-label {
+  color: var(--amber);
+}
+
+/* ---- effort selector ---- */
+
+.effort-group {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.effort-opt {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.1rem 0.5rem;
+  cursor: pointer;
+}
+
+.effort-opt:hover {
+  color: var(--ink-soft);
+}
+
+.effort-opt.active {
+  color: var(--amber);
+  background: var(--amber-wash);
+}
+
+/* ---- markdown ---- */
+
+.md {
+  overflow-wrap: break-word;
+}
+
+.md > *:first-child {
+  margin-top: 0;
+}
+
+.md > *:last-child {
+  margin-bottom: 0;
+}
+
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md blockquote,
+.md table {
+  margin: 0.55em 0;
+}
+
+.md ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+
+.md ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+
+.md li {
+  margin: 0.15em 0;
+}
+
+.md li > ul,
+.md li > ol {
+  margin: 0.15em 0;
+}
+
+.md code {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.88em;
+  background: #e4e8e8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.md pre {
+  background: #e4e8e8;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+}
+
+.md pre code {
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+}
+
+.md h1 {
+  font-size: 1.25em;
+}
+
+.md h2 {
+  font-size: 1.15em;
+}
+
+.md h3 {
+  font-size: 1.05em;
+}
+
+.md h4 {
+  font-size: 1em;
+}
+
+.md blockquote {
+  border-left: 2px solid var(--line);
+  padding-left: 0.8em;
+  color: var(--ink-soft);
+}
+
+.md a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 0.3em 0.6em;
+  text-align: left;
+}
+
+.md th {
+  background: #e8ecec;
+  font-weight: 600;
+}
+
+.md hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1em 0;
+}
+
+/* ---- shared ---- */
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.error-note {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12.5px;
+  color: #a33a2a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace.live {
+    animation: none;
+  }
+  .cursor::after {
+    animation: none;
+  }
+}
